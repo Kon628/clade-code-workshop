@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap');
+
+:root {
+  --pink: #ff6f91;
+  --orange: #ff9f43;
+  --yellow: #ffd166;
+  --blue: #4d96ff;
+  --green: #06d6a0;
+  --purple: #9b5de5;
+  --dark: #2b2b3c;
+  --bg: #fff9f4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Header / Nav */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--pink), var(--orange));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nav-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.5rem;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #fff;
+  font-weight: 700;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+  background: linear-gradient(135deg, var(--yellow), var(--pink) 60%, var(--purple));
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.hero .kana {
+  font-size: 1.1rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.hero p.tagline {
+  margin-top: 1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.emoji-row {
+  margin-top: 1.5rem;
+  font-size: 2rem;
+  letter-spacing: 0.4rem;
+}
+
+/* Page header (for sub pages) */
+.page-header {
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  color: #fff;
+}
+
+.page-header h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 800;
+}
+
+.page-header p {
+  margin-top: 0.5rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+/* Main content container */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--pink);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.6rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  border: 3px solid transparent;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  border-color: var(--yellow);
+}
+
+.card .emoji {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Timeline (経歴) */
+.timeline {
+  list-style: none;
+  position: relative;
+  padding-left: 1.6rem;
+  border-left: 4px dashed var(--orange);
+}
+
+.timeline li {
+  position: relative;
+  margin-bottom: 1.8rem;
+  background: #fff;
+  border-radius: 16px;
+  padding: 1rem 1.4rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.timeline li::before {
+  content: '🎯';
+  position: absolute;
+  left: -2.5rem;
+  top: 1rem;
+  font-size: 1.2rem;
+}
+
+.timeline .date {
+  font-weight: 800;
+  color: var(--blue);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+/* Table-ish info box for learning goals */
+.goal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.goal {
+  background: #fff;
+  border-radius: 18px;
+  padding: 1.4rem 1.6rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid var(--green);
+}
+
+.goal h3 {
+  font-weight: 800;
+  color: var(--purple);
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.8rem;
+  background: #fff;
+  color: var(--pink);
+  font-weight: 800;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.06);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--dark);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+/* Responsive nav */
+@media (max-width: 640px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--pink);
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0;
+    display: none;
+    gap: 0.8rem;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
